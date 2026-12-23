@@ -20,3 +20,6 @@ __pycache__/
 # UVVM log files (written to the working directory by fir_uvvm_tb)
 _Alert.txt
 _Log.txt
+
+# VHDL language server config (machine-specific library paths)
+/vhdl_ls.toml
