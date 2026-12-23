@@ -13,7 +13,6 @@ from vunit import VUnit
 
 ROOT = Path(__file__).resolve().parent.parent
 COLIBRI = Path(os.environ.get("COLIBRI_PATH", ROOT / "colibri")).resolve()
-UVVM = COLIBRI / "UVVM"
 
 if not (COLIBRI / "src").is_dir():
     raise SystemExit(f"colibri not found at {COLIBRI}: run 'git submodule update --init --recursive'")
@@ -34,26 +33,16 @@ COLIBRI_FILES = [
     "src/io/uart/uart.vhdl",
 ]
 
-# UVVM libraries (from colibri's UVVM submodule), used by sim/filter/fir_uvvm_tb.vhdl
-UVVM_LIBS = {
-    "uvvm_util": "uvvm_util/src/*.vhd",
-    "uvvm_vvc_framework": "uvvm_vvc_framework/src/*.vhd",
-    "bitvis_vip_scoreboard": "bitvis_vip_scoreboard/src/*.vhd",
-}
-
 vu = VUnit.from_argv(compile_builtins=False)
 vu.add_vhdl_builtins()
 vu.add_osvvm()
-
-for name, pattern in UVVM_LIBS.items():
-    vu.add_library(name).add_source_files(UVVM / pattern)
 
 colibri = vu.add_library("colibri")
 for f in COLIBRI_FILES:
     colibri.add_source_file(COLIBRI / f)
 
 lib = vu.add_library("lib")
-for d in ("src", "src/filter", "sim", "sim/filter"):
+for d in ("src", "sim"):
     lib.add_source_files(ROOT / d / "*.vhdl")
 
 vu.add_compile_option("nvc.a_flags", ["--relaxed"])

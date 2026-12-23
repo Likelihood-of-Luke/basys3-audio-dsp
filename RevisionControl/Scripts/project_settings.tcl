@@ -247,10 +247,6 @@ catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/channel_bond.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/gearbox_up.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/aurora_st_encoder.vhdl"}]}
-catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_pkg.vhdl"}]}
-catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_generic_top.vhdl"}]}
-catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_poly.vhdl"}]}
-catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_syst_symm.vhdl"}]}
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # SYNTHESIS SETTINGS (non-default only)

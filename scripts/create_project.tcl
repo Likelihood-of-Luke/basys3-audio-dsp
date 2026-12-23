@@ -45,9 +45,8 @@ if {$board_part ne ""} {
 # --- colibri library (per colibri readme) ---------------------------------
 source [file join $colibri_dir utils vivado colibri.tcl]
 
-# --- design sources (top level + filter work, library xil_defaultlib) -------
-set rtl [concat [glob [file join $repo_dir src *.vhdl]] \
-                [glob [file join $repo_dir src filter *.vhdl]]]
+# --- design sources (library xil_defaultlib) --------------------------------
+set rtl [glob [file join $repo_dir src *.vhdl]]
 add_files -norecurse -fileset sources_1 $rtl
 set_property file_type {VHDL 2008} [get_files $rtl]
 

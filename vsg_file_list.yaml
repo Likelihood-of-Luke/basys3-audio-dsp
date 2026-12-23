@@ -1,6 +1,5 @@
 # VSG file list, used together with colibri's style config:
 #   vsg -c colibri/vhdl_style_guide/colibri_vhdl_style.yaml vsg_file_list.yaml
-# src/filter and sim/filter are work in progress and not yet style-clean.
 file_list:
     - "src/*.vhdl"
     - "sim/*.vhdl"

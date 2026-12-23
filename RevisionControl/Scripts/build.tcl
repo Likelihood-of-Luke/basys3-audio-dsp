@@ -140,10 +140,6 @@ catch {add_files -quiet [file normalize [file join $base_dir {../colibri/src/pro
 catch {add_files -quiet [file normalize [file join $base_dir {../colibri/src/proto/aurora_64b66b/rx/channel_bond.vhdl}]]}
 catch {add_files -quiet [file normalize [file join $base_dir {../colibri/src/proto/aurora_64b66b/rx/gearbox_up.vhdl}]]}
 catch {add_files -quiet [file normalize [file join $base_dir {../colibri/src/proto/aurora_64b66b/tx/aurora_st_encoder.vhdl}]]}
-catch {add_files -quiet [file normalize [file join $base_dir {../src/filter/fir_pkg.vhdl}]]}
-catch {add_files -quiet [file normalize [file join $base_dir {../src/filter/fir_generic_top.vhdl}]]}
-catch {add_files -quiet [file normalize [file join $base_dir {../src/filter/fir_poly.vhdl}]]}
-catch {add_files -quiet [file normalize [file join $base_dir {../src/filter/fir_syst_symm.vhdl}]]}
 
 #─────────────────────────────────────────────────────────────────────────────────
 # Step 3: Add Constraint Files
@@ -283,10 +279,6 @@ catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../
 catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../colibri/src/proto/aurora_64b66b/rx/channel_bond.vhdl}]]}
 catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../colibri/src/proto/aurora_64b66b/rx/gearbox_up.vhdl}]]}
 catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../colibri/src/proto/aurora_64b66b/tx/aurora_st_encoder.vhdl}]]}
-catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../src/filter/fir_pkg.vhdl}]]}
-catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../src/filter/fir_generic_top.vhdl}]]}
-catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../src/filter/fir_poly.vhdl}]]}
-catch {add_files -quiet -fileset sim_1 [file normalize [file join $base_dir {../src/filter/fir_syst_symm.vhdl}]]}
 
 
 #─────────────────────────────────────────────────────────────────────────────────

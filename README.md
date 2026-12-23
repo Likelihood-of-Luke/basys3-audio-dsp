@@ -78,9 +78,6 @@ Tests: corner values, a 2000-sample burst (checks the FIFO absorbs the 10 vs
 11 bit/byte rate difference), resync after stray or truncated bytes, and
 48 kHz-paced sparse samples.
 
-The same run also covers the filter testbenches in `sim/filter/` (plain VUnit
-and UVVM, using UVVM from colibri's submodule).
-
 
 ## Style
 
@@ -92,8 +89,7 @@ vsg -c colibri/vhdl_style_guide/colibri_vhdl_style.yaml vsg_file_list.yaml
 
 The top-level port names follow the Digilent Basys-3 XDC (`clk`, `btnC`,
 `RsRx`, `RsTx`, `led`). The port case and `_i`/`_o` suffix rules are waived
-for that one port list with `vsg_off`/`vsg_on`. `src/filter/` and
-`sim/filter/` aren't in the file list yet.
+for that one port list with `vsg_off`/`vsg_on`.
 
 ## Run on hardware
 
