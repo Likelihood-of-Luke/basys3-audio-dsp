@@ -1,0 +1,12 @@
+.Xil/
+.rc_state.tcl
+*.jou
+*.log
+vivado*.backup.*
+basys3_audio.cache/
+basys3_audio.gen/
+basys3_audio.hw/
+basys3_audio.ip_user_files/
+basys3_audio.runs/
+basys3_audio.sim/
+/basys3_audio.srcs/
