@@ -180,7 +180,7 @@ begin
         );
     end generate gen_tile0;
 
-    gen_tilen : if (i /= g_NTAPS - 1) generate
+    gen_tilen : if (i /= g_NTAPS - 1) and (i /= 0) generate
       elementn : entity work.fir_systolic_element
         generic map(
           g_DATA_WIDTH => g_DATA_WIDTH
