@@ -11,6 +11,7 @@ set repo_dir [file normalize [file join [file dirname [info script]] ..]]
 set proj_name basys3_audio
 set proj_dir  [file join $repo_dir vivado]
 set part      xc7a35tcpg236-1
+set board     digilentinc.com:basys3:part0
 
 if {[info exists ::env(COLIBRI_PATH)]} {
     set colibri_dir [file normalize $::env(COLIBRI_PATH)]
@@ -24,6 +25,22 @@ if {![file exists [file join $colibri_dir utils vivado colibri.tcl]]} {
 create_project $proj_name $proj_dir -part $part -force
 set_property target_language VHDL [current_project]
 set_property simulator_language VHDL [current_project]
+
+# --- board part (optional: without the board files the project uses $part) ---
+# Vivado does not always search its own downloaded board store, so add it here.
+if {[llength [get_board_parts -quiet ${board}:*]] == 0 && [info exists ::env(HOME)]} {
+    set board_repo [file join $::env(HOME) .Xilinx Vivado [version -short] xhub board_store \
+        xilinx_board_store XilinxBoardStore Vivado [version -short] boards Digilent basys3]
+    if {[file isdirectory $board_repo]} {
+        set_property board_part_repo_paths [list $board_repo] [current_project]
+    }
+}
+set board_part [lindex [lsort -dictionary [get_board_parts -quiet ${board}:*]] end]
+if {$board_part ne ""} {
+    set_property board_part $board_part [current_project]
+} else {
+    puts "WARNING: no $board board files found, using part $part only"
+}
 
 # --- colibri library (per colibri readme) ---------------------------------
 source [file join $colibri_dir utils vivado colibri.tcl]
