@@ -1,6 +1,6 @@
 ################################################################################
 # project_settings.tcl - Captured Project Configuration
-# Generated: Wed Dec 23 12:17:28 2026
+# Generated: Wed Dec 23 13:07:52 2026
 # Project: basys3_audio
 # Device: xc7a35tcpg236-1
 ################################################################################
@@ -38,6 +38,7 @@ catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_fileset
 catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/encoders.vhdl"}]}
 catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/pipeline_buffer.vhdl"}]}
 catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/poly_pkg.vhdl"}]}
+catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/pulse_stretcher.vhdl"}]}
 catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/skid_buffer.vhdl"}]}
 catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/stream_buffer.vhdl"}]}
 catch {set_property LIBRARY {colibri} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/stream_buffer_generic.vhdl"}]}
@@ -152,6 +153,7 @@ catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/encoders.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/pipeline_buffer.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/poly_pkg.vhdl"}]}
+catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/pulse_stretcher.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/skid_buffer.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/stream_buffer.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/stream_buffer_generic.vhdl"}]}
@@ -245,6 +247,10 @@ catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/channel_bond.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/gearbox_up.vhdl"}]}
 catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/aurora_st_encoder.vhdl"}]}
+catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_pkg.vhdl"}]}
+catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_generic_top.vhdl"}]}
+catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_poly.vhdl"}]}
+catch {set_property USED_IN {synthesis simulation} [get_files -quiet -of_objects [get_filesets sources_1] -filter {NAME =~ "*/fir_syst_symm.vhdl"}]}
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # SYNTHESIS SETTINGS (non-default only)

@@ -36,36 +36,40 @@ entity basys3_audio_top is
     --! reset button debounce time in clock cycles (~1 ms at 100 MHz)
     g_DEBOUNCE   : positive := 100_000
   );
+  -- Port names follow the Digilent Basys-3 master XDC (constr/basys3_audio.xdc),
+  -- so the colibri port case/suffix rules are waived for this port list only.
+  -- vsg_off port_010 port_025 port_605 port_606
   port (
-    clk  : in    std_logic;                     --! 100 MHz board oscillator
-    btnC : in    std_logic;                     --! reset button
-    RsRx : in    std_logic;                     --! UART: laptop -> FPGA
-    RsTx : out   std_logic;                     --! UART: FPGA -> laptop
+    clk  : in    std_logic; --! 100 MHz board oscillator
+    btnC : in    std_logic; --! reset button
+    RsRx : in    std_logic; --! UART: laptop -> FPGA
+    RsTx : out   std_logic; --! UART: FPGA -> laptop
     led  : out   std_logic_vector(15 downto 0)
   );
+-- vsg_on
 end entity basys3_audio_top;
 
 architecture rtl of basys3_audio_top is
 
   constant c_WIDTH : positive := 16;
 
-  signal btn_sync  : std_logic_vector(0 downto 0);
-  signal btn_db    : std_logic_vector(0 downto 0);
-  signal rst       : std_logic;
+  signal btn_sync : std_logic_vector(0 downto 0);
+  signal btn_db   : std_logic_vector(0 downto 0);
+  signal rst      : std_logic;
 
   -- uart byte streams
-  signal rx_byte   : std_logic_vector(7 downto 0);
-  signal rx_vld    : std_logic;
-  signal tx_byte   : std_logic_vector(7 downto 0);
-  signal tx_vld    : std_logic;
-  signal tx_rdy    : std_logic;
+  signal rx_byte : std_logic_vector(7 downto 0);
+  signal rx_vld  : std_logic;
+  signal tx_byte : std_logic_vector(7 downto 0);
+  signal tx_vld  : std_logic;
+  signal tx_rdy  : std_logic;
 
   -- sample streams
-  signal in_smp    : std_logic_vector(c_WIDTH - 1 downto 0);
-  signal in_vld    : std_logic;
-  signal out_smp   : std_logic_vector(c_WIDTH - 1 downto 0);
-  signal out_vld   : std_logic;
-  signal sync_err  : std_logic;
+  signal in_smp   : std_logic_vector(c_WIDTH - 1 downto 0);
+  signal in_vld   : std_logic;
+  signal out_smp  : std_logic_vector(c_WIDTH - 1 downto 0);
+  signal out_vld  : std_logic;
+  signal sync_err : std_logic;
 
   -- output fifo
   signal fifo_q     : std_logic_vector(c_WIDTH - 1 downto 0);
@@ -75,12 +79,12 @@ architecture rtl of basys3_audio_top is
   signal fifo_used  : unsigned(log2ceil(g_FIFO_DEPTH) downto 0);
 
   -- status
-  signal err_sticky  : std_logic := '0';
-  signal ovf_sticky  : std_logic := '0';
-  signal act_pulse   : std_logic_vector(1 downto 0); -- 0: rx byte, 1: tx byte
-  signal act_led     : std_logic_vector(1 downto 0) := (others => '0');
-  signal heartbeat   : std_logic;
-  signal level_bar   : std_logic_vector(7 downto 0);
+  signal err_sticky : std_logic                    := '0';
+  signal ovf_sticky : std_logic                    := '0';
+  signal act_pulse  : std_logic_vector(1 downto 0); -- 0: rx byte, 1: tx byte
+  signal act_led    : std_logic_vector(1 downto 0) := (others => '0');
+  signal heartbeat  : std_logic;
+  signal level_bar  : std_logic_vector(7 downto 0);
 
 begin
 
@@ -283,6 +287,7 @@ begin
           level_bar(i) <= '0';
         end if;
       end loop;
+
     end if;
 
   end process proc_status;

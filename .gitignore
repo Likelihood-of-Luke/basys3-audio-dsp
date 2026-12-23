@@ -16,3 +16,7 @@ vunit_out/
 __pycache__/
 *.pyc
 .venv/
+
+# UVVM log files (written to the working directory by fir_uvvm_tb)
+_Alert.txt
+_Log.txt

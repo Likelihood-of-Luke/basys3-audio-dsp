@@ -1,6 +1,6 @@
 ################################################################################
 # verification_manifest.tcl - Captured from original project for rebuild checks
-# Generated: Wed Dec 23 12:17:28 2026
+# Generated: Wed Dec 23 13:07:52 2026
 # Project: basys3_audio
 ################################################################################
 set _vm_proj_name  {basys3_audio}

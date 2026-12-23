@@ -1,0 +1,3 @@
+[submodule "colibri"]
+	path = colibri
+	url = https://gitlab.cern.ch/colibri/colibri.git

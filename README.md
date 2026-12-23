@@ -33,12 +33,18 @@ byte 2 : 0 s6  .. s0
 
 ## Dependencies
 
-- [colibri](https://gitlab.cern.ch/colibri/colibri) checked out next to this
-  repo (`../colibri`), or set `COLIBRI_PATH`. It is imported per the colibri
-  readme: `utils/vivado/colibri.tcl` for Vivado, and the same files compiled
-  into library `colibri` (VHDL-2008) for simulation.
-  Used here: `uart`, `fifo`, `synchro`, `debouncer`, `powerup_reset`,
-  `counter`, `heartbeat`.
+- [colibri](https://gitlab.cern.ch/colibri/colibri) as a git submodule in
+  `colibri/`, with its own UVVM and vhdl_style_guide submodules. Clone with:
+  ```bash
+  git clone --recursive https://github.com/Likelihood-of-Luke/basys3-audio-dsp.git
+  ```
+  or, in an existing clone, run `git submodule update --init --recursive`.
+  colibri is imported per its readme: `utils/vivado/colibri.tcl` for Vivado,
+  and the same files compiled into library `colibri` (VHDL-2008) for
+  simulation. Used here: `uart`, `fifo`, `synchro`, `debouncer`,
+  `powerup_reset`, `counter`, `heartbeat`. To develop against another colibri
+  checkout, set `COLIBRI_PATH`. To move to a newer colibri:
+  `git -C colibri pull origin master && git add colibri`, then rerun the sims.
 - Vivado (tested with 2026.1), NVC + VUnit for simulation.
 - Python 3 with `pip install -r host/requirements.txt`.
 
@@ -52,8 +58,8 @@ vivado -mode batch -source scripts/build_bitstream.tcl   # -> outputs/basys3_aud
 `RevisionControl/Scripts/build.tcl` is the project recreation script produced
 by the Vivado revision-control flow. Run it from an empty directory:
 `vivado -mode batch -source <repo>/RevisionControl/Scripts/build.tcl`.
-It references sources in place (this repo's `src/`, `constr/` and `../colibri`)
-and pins the colibri file list at export time. `scripts/create_project.tcl`
+It references sources in place (this repo's `src/`, `constr/` and the
+`colibri/` submodule) and pins the colibri file list at export time. `scripts/create_project.tcl`
 sources `colibri.tcl` directly, so it picks up colibri updates. Re-export
 `RevisionControl/` after adding sources or changing project settings.
 Two hand edits sit on top of the generated `project_settings.tcl`:
@@ -71,6 +77,30 @@ delivers USB bursts, and checks that RsTx returns every sample bit-exact.
 Tests: corner values, a 2000-sample burst (checks the FIFO absorbs the 10 vs
 11 bit/byte rate difference), resync after stray or truncated bytes, and
 48 kHz-paced sparse samples.
+
+The same run also covers the filter testbenches in `sim/filter/` (plain VUnit
+and UVVM, using UVVM from colibri's submodule).
+
+## Filter work (in progress)
+
+`src/filter/` holds FIR building blocks (systolic, even-symmetric systolic,
+and a polyphase skeleton). They're compiled into the project and the sims but
+not yet wired into `dsp_stage`. Before they can go into the DSP slot they need
+a sample valid/clock enable (see the contract in `src/dsp_stage.vhdl`).
+Their impulse tests don't pass yet.
+
+## Style
+
+RTL in `src/` and `sim/` follows colibri's VHDL style guide:
+
+```bash
+vsg -c colibri/vhdl_style_guide/colibri_vhdl_style.yaml vsg_file_list.yaml
+```
+
+The top-level port names follow the Digilent Basys-3 XDC (`clk`, `btnC`,
+`RsRx`, `RsTx`, `led`). The port case and `_i`/`_o` suffix rules are waived
+for that one port list with `vsg_off`/`vsg_on`. `src/filter/` and
+`sim/filter/` aren't in the file list yet.
 
 ## Run on hardware
 

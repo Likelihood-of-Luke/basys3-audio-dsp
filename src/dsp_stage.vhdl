@@ -25,8 +25,8 @@ entity dsp_stage is
     g_DATA_WIDTH : positive := 16
   );
   port (
-    clk_i   : in    std_logic;
-    reset_i : in    std_logic;
+    clk_i    : in    std_logic;
+    reset_i  : in    std_logic;
     --! input samples (signed two's complement)
     s_data_i : in    std_logic_vector(g_DATA_WIDTH - 1 downto 0);
     s_vld_i  : in    std_logic;

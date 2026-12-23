@@ -31,7 +31,7 @@ architecture rtl of sample_framer is
 
   type state_t is (S_IDLE, S_HEAD, S_MID, S_LOW);
 
-  signal state : state_t := S_IDLE;
+  signal state : state_t                       := S_IDLE;
   signal smp   : std_logic_vector(15 downto 0) := (others => '0');
 
 begin
@@ -41,9 +41,9 @@ begin
 
   with state select byte_o <=
     "100000" & smp(15 downto 14) when S_HEAD,
-    '0' & smp(13 downto 7)       when S_MID,
-    '0' & smp(6 downto 0)        when S_LOW,
-    (others => '0')              when others;
+    '0' & smp(13 downto 7) when S_MID,
+    '0' & smp(6 downto 0) when S_LOW,
+    (others => '0') when others;
 
   byte_vld_o <= '0' when state = S_IDLE else
                 '1';

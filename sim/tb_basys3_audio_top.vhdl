@@ -13,11 +13,11 @@ library vunit_lib;
   context vunit_lib.vunit_context;
 
 library osvvm;
-  use osvvm.RandomPkg.all;
+  use osvvm.randompkg.all;
 
 entity tb_basys3_audio_top is
   generic (
-    runner_cfg : string
+    RUNNER_CFG : string
   );
 end entity tb_basys3_audio_top;
 
@@ -31,7 +31,7 @@ architecture sim of tb_basys3_audio_top is
   type smp_array_t is array (natural range <>) of std_logic_vector(15 downto 0);
 
   signal clk  : std_logic := '0';
-  signal btnC : std_logic := '0';
+  signal btnc : std_logic := '0';
   signal rsrx : std_logic := '1';
   signal rstx : std_logic;
   signal led  : std_logic_vector(15 downto 0);
@@ -86,9 +86,9 @@ begin
     )
     port map (
       clk  => clk,
-      btnC => btnC,
-      RsRx => rsrx,
-      RsTx => rstx,
+      btnc => btnc,
+      rsrx => rsrx,
+      rstx => rstx,
       led  => led
     );
 
@@ -106,7 +106,7 @@ begin
 
     wait until falling_edge(rstx) or rx_flush;
 
-    if rx_flush then
+    if (rx_flush) then
       v_count  := 0;
       v_pos    := 0;
       rx_count <= 0;
@@ -130,11 +130,11 @@ begin
         v_acc(13 downto 7) := v_byte(6 downto 0);
         v_pos              := 2;
       elsif (v_pos = 2) then
-        v_acc(6 downto 0)  := v_byte(6 downto 0);
-        v_pos              := 0;
-        rx_smp(v_count)    <= v_acc;
-        v_count            := v_count + 1;
-        rx_count           <= v_count;
+        v_acc(6 downto 0) := v_byte(6 downto 0);
+        v_pos             := 0;
+        rx_smp(v_count)   <= v_acc;
+        v_count           := v_count + 1;
+        rx_count          <= v_count;
       else
         check_failed("continuation byte without header on RsTx");
       end if;
@@ -147,7 +147,7 @@ begin
   ------------------------------------------------------------------------------
   proc_main : process is
 
-    variable v_rnd  : RandomPType;
+    variable v_rnd  : randomptype;
     variable v_sent : smp_array_t(0 to c_MAX_SMP - 1);
     variable v_n    : natural;
 
@@ -155,22 +155,25 @@ begin
     begin
 
       rx_flush <= true;
-      btnC     <= '1';
+      btnc     <= '1';
       wait for 1 us;
-      btnC     <= '0';
+      btnc     <= '0';
       wait for 1 us;
       rx_flush <= false;
       wait for 1 us;
 
     end procedure reset_dut;
 
-    procedure wait_and_check (n : natural) is
+    procedure wait_and_check (
+      n : natural
+    ) is
     begin
 
       -- worst case: n samples * 3 bytes * 11 bit times, plus slack
       if (rx_count < n) then
         wait until rx_count = n for n * 3 * 11 * c_BIT + 100 us;
       end if;
+
       check_equal(rx_count, n, "number of samples returned");
 
       for i in 0 to n - 1 loop
@@ -186,7 +189,7 @@ begin
 
   begin
 
-    test_runner_setup(runner, runner_cfg);
+    test_runner_setup(runner, RUNNER_CFG);
     v_rnd.InitSeed(v_rnd'instance_name);
 
     while test_suite loop
@@ -194,7 +197,7 @@ begin
       reset_dut;
 
       if run("corner_values") then
-        v_sent(0 to 5) := (x"0000", x"FFFF", x"7FFF", x"8000", x"5555", x"AAAA");
+        v_sent(0 to 5) := (x"0000", x"ffff", x"7fff", x"8000", x"5555", x"aaaa");
         v_n            := 6;
 
         for i in 0 to v_n - 1 loop
@@ -203,7 +206,6 @@ begin
 
         wait_and_check(v_n);
         check_equal(led(3), '0', "no sync error");
-
       elsif run("random_burst") then
         -- 2000 back-to-back samples: input arrives at 10 bits/byte, output
         -- drains at 11 bits/byte, so the fifo must absorb the difference
@@ -216,13 +218,12 @@ begin
 
         wait_and_check(v_n);
         check_equal(led(3), '0', "no sync error");
-
       elsif run("resync_after_bad_bytes") then
         v_sent(0) := x"1234";
         send_sample(rsrx, v_sent(0));
         -- stray continuation byte: must be dropped
         uart_send(rsrx, x"2A");
-        v_sent(1) := x"CAFE";
+        v_sent(1) := x"cafe";
         send_sample(rsrx, v_sent(1));
         -- truncated frame (header + 1 byte) followed by a good frame
         uart_send(rsrx, x"81");
@@ -236,7 +237,6 @@ begin
         -- sticky flag clears on reset
         reset_dut;
         check_equal(led(3), '0', "sync error cleared by reset");
-
       elsif run("sparse_samples") then
         -- 48 kHz pacing with idle gaps, as from a real audio callback
         v_n := 32;

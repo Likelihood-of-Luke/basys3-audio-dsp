@@ -22,15 +22,15 @@ library ieee;
 
 entity sample_deframer is
   port (
-    clk_i      : in    std_logic;
-    reset_i    : in    std_logic;
+    clk_i        : in    std_logic;
+    reset_i      : in    std_logic;
     --! byte stream from uart_rx (no backpressure)
-    byte_i     : in    std_logic_vector(7 downto 0);
-    byte_vld_i : in    std_logic;
+    byte_i       : in    std_logic_vector(7 downto 0);
+    byte_vld_i   : in    std_logic;
     --! reassembled samples, one-cycle valid strobe
-    sample_o   : out   std_logic_vector(15 downto 0);
-    sample_vld_o : out std_logic;
-    sync_err_o : out   std_logic
+    sample_o     : out   std_logic_vector(15 downto 0);
+    sample_vld_o : out   std_logic;
+    sync_err_o   : out   std_logic
   );
 end entity sample_deframer;
 
@@ -38,10 +38,10 @@ architecture rtl of sample_deframer is
 
   type state_t is (S_HEAD, S_MID, S_LOW);
 
-  signal state    : state_t := S_HEAD;
+  signal state    : state_t                       := S_HEAD;
   signal acc      : std_logic_vector(15 downto 0) := (others => '0');
-  signal vld      : std_logic := '0';
-  signal sync_err : std_logic := '0';
+  signal vld      : std_logic                     := '0';
+  signal sync_err : std_logic                     := '0';
 
 begin
 
