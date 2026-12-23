@@ -81,13 +81,6 @@ Tests: corner values, a 2000-sample burst (checks the FIFO absorbs the 10 vs
 The same run also covers the filter testbenches in `sim/filter/` (plain VUnit
 and UVVM, using UVVM from colibri's submodule).
 
-## Filter work (in progress)
-
-`src/filter/` holds FIR building blocks (systolic, even-symmetric systolic,
-and a polyphase skeleton). They're compiled into the project and the sims but
-not yet wired into `dsp_stage`. Before they can go into the DSP slot they need
-a sample valid/clock enable (see the contract in `src/dsp_stage.vhdl`).
-Their impulse tests don't pass yet.
 
 ## Style
 
