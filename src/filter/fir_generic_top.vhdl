@@ -190,8 +190,8 @@ begin
           clk       => clk,
           coeff_in  => c_COEFF(i),
           data_in   => shifter_store(i),
-          carry_in  => prods(i),
-          carry_out => prods(i + 1)
+          carry_in  => prods(i - 1),
+          carry_out => prods(i)
         );
     end generate gen_tilen;
 
@@ -205,7 +205,7 @@ begin
           clk       => clk,
           coeff_in  => c_COEFF(i),
           data_in   => shifter_store(i),
-          carry_in  => prods(i),
+          carry_in  => prods(i - 1),
           carry_out => data_out
         );
     end generate gen_tile_last;
